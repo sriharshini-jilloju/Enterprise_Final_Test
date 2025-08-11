@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Husky Air Reservation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Global styles */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            color: #1f2937;
+        }
+
+        /* Container */
+        .container {
+            max-width: 600px;
+            width: 90%;
+            margin: 40px auto;
+            padding: 32px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Heading */
+        h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e3a8a;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        /* Form styles */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Label styles */
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        /* Input and select styles */
+        input, select {
+            width: 80%;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: #f9fafb;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Select dropdown */
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23374151'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 16px;
+        }
+
+        /* Button styles */
+        button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            background: #1e3a8a;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Responsive design */
+        @media (max-width: 480px) {
+            .container {
+                margin: 20px;
+                padding: 24px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            input, select, button {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Husky Air Reservation</h2>
+        <form th:action="@{/reservation}" method="post">
+            <div>
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" th:field="*{details}" th:object="${reservation}" required>
+            </div>
+            <div>
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" th:field="*{ticketNumber}" th:object="${reservation}" required>
+            </div>
+            <div>
+                <label for="passengerCount">No. of Passengers</label>
+                <input type="number" id="passengerCount" th:field="*{date}" th:object="${reservation}" required>
+            </div>
+            <div>
+                <label for="classType">Select Your Class</label>
+                <select id="classType" th:field="*{details}" th:object="${reservation}">
+                    <option value="Economy class">Economy class</option>
+                    <option value="Business class">Business class</option>
+                </select>
+            </div>
+            <div>
+                <label for="phoneNumber">Phone Number</label>
+                <input type="tel" id="phoneNumber" th:field="*{ticketNumber}" th:object="${reservation}" required>
+            </div>
+            <div>
+                <label for="departureTime">Time</label>
+                <input type="time" id="departureTime" th:field="*{date}" th:object="${reservation}" required>
+            </div>
+            <div>
+                <label for="departureDate">Date of Departing</label>
+                <input type="date" id="departureDate" th:field="*{date}" th:object="${reservation}" required>
+            </div>
+            <div>
+                <label for="customerDetails">Customer Details</label>
+                <input type="text" id="customerDetails" th:field="*{details}" th:object="${customer}" required>
+            </div>
+            <div>
+                <label for="paymentAmount">Payment Amount ($)</label>
+                <input type="number" id="paymentAmount" th:field="*{amount}" th:object="${payment}" required>
+            </div>
+            <button type="submit">Next</button>
+        </form>
+    </div>
+</body>
+</html>
